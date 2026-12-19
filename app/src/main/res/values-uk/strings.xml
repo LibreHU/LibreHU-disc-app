@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ukrainian translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">Привід</string>
     <string name="no_drive">Немає приводу CD / DVD</string>
     <string name="no_drive_hint">Під\'єднайте USB-привід CD / DVD до USB-порту в режимі хоста.</string>

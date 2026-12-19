@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Italian translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">Lettore</string>
     <string name="no_drive">Nessun lettore CD / DVD</string>
     <string name="no_drive_hint">Collega un lettore CD / DVD USB a una porta USB in modalità host.</string>

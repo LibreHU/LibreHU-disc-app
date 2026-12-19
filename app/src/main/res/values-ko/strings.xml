@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Korean translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">드라이브</string>
     <string name="no_drive">CD / DVD 드라이브 없음</string>
     <string name="no_drive_hint">호스트 모드인 USB 포트에 USB CD / DVD 드라이브를 연결하세요.</string>

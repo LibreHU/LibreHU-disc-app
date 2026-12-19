@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Hindi translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">ड्राइव</string>
     <string name="no_drive">कोई CD / DVD ड्राइव नहीं</string>
     <string name="no_drive_hint">होस्ट मोड वाले USB पोर्ट में USB CD / DVD ड्राइव लगाएँ।</string>

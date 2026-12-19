@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Vietnamese translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">Ổ đĩa</string>
     <string name="no_drive">Không có ổ CD / DVD</string>
     <string name="no_drive_hint">Cắm ổ CD / DVD USB vào cổng USB ở chế độ host.</string>

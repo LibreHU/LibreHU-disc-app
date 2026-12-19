@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Chinese (Simplified) translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">光驱</string>
     <string name="no_drive">没有 CD / DVD 光驱</string>
     <string name="no_drive_hint">将 USB CD / DVD 光驱插入处于主机模式的 USB 端口。</string>

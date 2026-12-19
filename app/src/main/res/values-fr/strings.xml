@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">Lecteur</string>
     <string name="no_drive">Pas de lecteur CD / DVD</string>
     <string name="no_drive_hint">Branchez un lecteur CD / DVD USB sur un port USB en mode hôte.</string>

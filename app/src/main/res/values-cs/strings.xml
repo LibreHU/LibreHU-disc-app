@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Czech translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">Mechanika</string>
     <string name="no_drive">Žádná mechanika CD / DVD</string>
     <string name="no_drive_hint">Připojte USB mechaniku CD / DVD k portu USB v režimu hostitele.</string>

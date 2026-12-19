@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Thai translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">ไดรฟ์</string>
     <string name="no_drive">ไม่มีไดรฟ์ CD / DVD</string>
     <string name="no_drive_hint">เสียบไดรฟ์ CD / DVD แบบ USB เข้ากับพอร์ต USB ที่อยู่ในโหมดโฮสต์</string>

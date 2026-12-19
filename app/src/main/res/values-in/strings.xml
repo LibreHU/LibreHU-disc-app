@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Indonesian translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">Drive</string>
     <string name="no_drive">Tidak ada drive CD / DVD</string>
     <string name="no_drive_hint">Colokkan drive CD / DVD USB ke port USB dalam mode host.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Spanish translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Disc</string>
+    <string name="app_name">LibreHU Disc Beta</string>
     <string name="drive">Unidad</string>
     <string name="no_drive">No hay unidad de CD / DVD</string>
     <string name="no_drive_hint">Conecta una unidad de CD / DVD USB a un puerto USB en modo host.</string>
