@@ -100,4 +100,10 @@
     <string name="info_others">Mã, tài nguyên và dữ liệu của các dự án khác</string>
     <string name="info_others_hint">Chạm vào một mục để đọc giấy phép.</string>
     <string name="info_close">Đóng</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Quay lại</string>
+    <string name="kit_options">Tùy chọn</string>
+    <string name="kit_on">BẬT</string>
+    <string name="kit_off">TẮT</string>
+    <string name="kit_page">Trang %1$d/%2$d</string>
 </resources>

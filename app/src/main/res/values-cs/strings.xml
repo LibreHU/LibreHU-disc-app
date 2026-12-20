@@ -100,4 +100,10 @@
     <string name="info_others">Kód, zdroje a data jiných projektů</string>
     <string name="info_others_hint">Klepnutím zobrazíte licenci.</string>
     <string name="info_close">Zavřít</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Zpět</string>
+    <string name="kit_options">Možnosti</string>
+    <string name="kit_on">ZAP</string>
+    <string name="kit_off">VYP</string>
+    <string name="kit_page">Strana %1$d z %2$d</string>
 </resources>

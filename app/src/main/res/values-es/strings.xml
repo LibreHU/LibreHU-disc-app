@@ -100,4 +100,10 @@
     <string name="info_others">Código, recursos y datos de otros proyectos</string>
     <string name="info_others_hint">Toca uno para leer su licencia.</string>
     <string name="info_close">Cerrar</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Atrás</string>
+    <string name="kit_options">Opciones</string>
+    <string name="kit_on">SÍ</string>
+    <string name="kit_off">NO</string>
+    <string name="kit_page">Página %1$d de %2$d</string>
 </resources>

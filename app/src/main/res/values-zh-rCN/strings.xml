@@ -100,4 +100,10 @@
     <string name="info_others">其他项目的代码、资源和数据</string>
     <string name="info_others_hint">点按一项查看其许可证。</string>
     <string name="info_close">关闭</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">返回</string>
+    <string name="kit_options">选项</string>
+    <string name="kit_on">开</string>
+    <string name="kit_off">关</string>
+    <string name="kit_page">第 %1$d 页，共 %2$d 页</string>
 </resources>

@@ -1,12 +1,15 @@
 package org.librehu.disc.ui
 
 import android.content.Context
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,12 +23,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Eject
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Movie
@@ -35,12 +40,8 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -62,6 +63,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -72,8 +74,8 @@ import org.librehu.disc.drive.DiscDrive
 import org.librehu.disc.drive.DiscState
 import org.librehu.disc.meta.CdInfo
 import org.librehu.disc.meta.CdInfoStore
-import org.librehu.disc.player.PlayerState
 import org.librehu.disc.player.Playback
+import org.librehu.disc.player.PlayerState
 import org.librehu.disc.rip.Ripper
 import java.io.File
 
@@ -258,11 +260,11 @@ private fun NowPlaying(p: PlayerState) {
         )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("${duration(p.positionMs)} / ${duration(dur)}", color = CarColors.TextDim, fontSize = 15.sp, modifier = Modifier.weight(1f))
-            RoundButton(Icons.Default.SkipPrevious) { Playback.previous() }
+            RoundButton(Icons.Default.SkipPrevious, stringResource(R.string.previous)) { Playback.previous() }
             Spacer(Modifier.width(12.dp))
-            RoundButton(if (p.playing) Icons.Default.Pause else Icons.Default.PlayArrow, big = true) { Playback.toggle() }
+            RoundButton(if (p.playing) Icons.Default.Pause else Icons.Default.PlayArrow, stringResource(if (p.playing) R.string.pause else R.string.play), big = true) { Playback.toggle() }
             Spacer(Modifier.width(12.dp))
-            RoundButton(Icons.Default.SkipNext) { Playback.next() }
+            RoundButton(Icons.Default.SkipNext, stringResource(R.string.next)) { Playback.next() }
         }
     }
 }
@@ -396,9 +398,11 @@ internal fun ListRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 60.dp)
+            .heightIn(min = KIT_TARGET)
             .clip(RoundedCornerShape(18.dp))
             .background(if (selected) CarColors.Accent else CarColors.Surface)
+            .kitFocus()
+            .kitSelected(selected)
             .clickable(onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -414,18 +418,20 @@ internal fun ListRow(
 @Composable
 private fun RoundButton(
     icon: ImageVector,
+    description: String,
     big: Boolean = false,
     onClick: () -> Unit,
 ) {
     Box(
         Modifier
-            .size(if (big) 64.dp else 52.dp)
+            .size(if (big) 88.dp else KIT_TARGET)
             .clip(CircleShape)
             .background(if (big) CarColors.Accent else CarColors.SurfaceHigh)
-            .clickable(onClick = onClick),
+            .kitFocus()
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, null, tint = if (big) CarColors.OnAccent else CarColors.Text, modifier = Modifier.size(if (big) 34.dp else 28.dp))
+        Icon(icon, description, tint = if (big) CarColors.OnAccent else CarColors.Text, modifier = Modifier.size(if (big) 34.dp else 28.dp))
     }
 }
 
@@ -439,11 +445,14 @@ internal fun SwitchRow(
         StyledSwitchRow(label, null, checked, onChange = onChange)
         return
     }
-    Row(Modifier.fillMaxWidth().clickable { onChange(!checked) }, verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = KIT_TARGET).kitFocus().toggleable(value = checked, role = Role.Switch) { onChange(it) },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(label, color = CarColors.Text, fontSize = 17.sp, modifier = Modifier.weight(1f))
         Switch(
             checked = checked,
-            onCheckedChange = onChange,
+            onCheckedChange = null,
             colors = SwitchDefaults.colors(checkedTrackColor = CarColors.Accent, checkedThumbColor = CarColors.OnAccent),
         )
     }
@@ -485,9 +494,11 @@ internal fun Pill(
     Row(
         Modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(50))
+            .heightIn(min = KIT_TARGET)
+                .clip(RoundedCornerShape(50))
             .background(if (selected) CarColors.Accent else CarColors.SurfaceHigh)
-            .clickable(onClick = onClick)
+            .kitFocus().kitSelected(selected)
+                .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
